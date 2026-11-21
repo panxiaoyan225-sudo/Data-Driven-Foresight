@@ -1,11 +1,12 @@
 ## Can an institution understand its future before the numbers decline?
 
+
+
+This repository presents data-driven foresight: using longitudinal data, statistical modeling, validation, and predictive analysis to move **from historical evidence toward forward-looking intelligence**.  
+
 **The Complete Chain of Lifecycle Intelligence**: 
 data, features, validation, decision, upkeep.  
 [Institutional Architecture · Decision Intelligence -> ](https://xiaoyanpan.com/institutional-lifecycle-architecture.html)
-
-
-This repository presents data-driven foresight: using longitudinal data, statistical modeling, validation, and predictive analysis to move **from historical evidence toward forward-looking intelligence**.
 
 ## Why This Matters
 
