@@ -1,4 +1,4 @@
-# Data-Driven Foresight: From Historical Evidence to Forward-Looking Intelligence
+## Data-Driven Foresight: From Historical Evidence to Forward-Looking Intelligence
 
 ## Can an institution understand its future before the numbers decline?
 
