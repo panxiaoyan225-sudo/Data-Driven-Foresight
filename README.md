@@ -1,12 +1,15 @@
-## Data-Driven Foresight: From Historical Evidence to Forward-Looking Intelligence
+## From Historical Evidence to Forward-Looking Intelligence
 
-## Can an institution understand its future before the numbers decline?
+> ***Can an institution understand its future before the numbers decline?***
 
 This repository demonstrates a lifecycle-intelligence approach that connects longitudinal data, feature engineering, statistical modelling, temporal validation, and predictive analysis.
 
 The objective is to move beyond describing what has happened and examine **what may happen next, early enough to inform a decision**.
 
-[**Institutional Lifecycle Architecture · Decision Intelligence**](https://xiaoyanpan.com/institutional-lifecycle-architecture.html)
+<a href="https://xiaoyanpan.com/institutional-lifecycle-architecture.html" target="_blank" rel="noopener noreferrer">
+  Institutional Lifecycle Architecture · Decision Intelligence
+</a>
+
 
 ## Why this matters
 
@@ -22,11 +25,11 @@ The model is one component of that process. Reliable foresight also depends on u
 
 The same discipline can be applied to questions about enrolment, demand, capacity, retention, and other changing organizational outcomes.
 
-## Demonstration case: Year 2 enrollment continuation
+## Demonstration Case: Year 2 enrollment continuation
 
 The case study uses enrollment data to demonstrate how historical student pathways can be transformed into estimated probabilities of continuing into Year 2.
 
-The prediction is useful only if it arrives early enough to support action.
+**The prediction is useful only if it arrives early enough to support action.**
 
 | Planning question | Potential use |
 |---|---|
@@ -52,7 +55,7 @@ Four candidate models are compared to examine the balance between predictive per
 | XGBoost | Strong performance on structured data | Requires careful tuning and monitoring |
 | LightGBM | Efficient gradient-boosted modelling | Also requires monitoring and interpretation |
 
-The most complex model is not automatically the best choice. Model selection should reflect the prediction problem and the operational context.
+***The most complex model is not automatically the best choice. Model selection should reflect the prediction problem and the operational context.***
 
 ## Temporal validation
 
