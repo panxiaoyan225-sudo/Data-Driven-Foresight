@@ -1,230 +1,130 @@
+# Data-Driven Foresight: From Historical Evidence to Forward-Looking Intelligence
+
 ## Can an institution understand its future before the numbers decline?
 
+This repository demonstrates a lifecycle-intelligence approach that connects longitudinal data, feature engineering, statistical modelling, temporal validation, and predictive analysis.
 
+The objective is to move beyond describing what has happened and examine **what may happen next, early enough to inform a decision**.
 
-This repository presents data-driven foresight: using longitudinal data, statistical modeling, validation, and predictive analysis to move **from historical evidence toward forward-looking intelligence**.  
+[**Institutional Lifecycle Architecture · Decision Intelligence**](https://xiaoyanpan.com/institutional-lifecycle-architecture.html)
 
-**The Complete Chain of Lifecycle Intelligence**: 
-data, features, validation, decision, upkeep.  
-[Institutional Architecture · Decision Intelligence -> ](https://xiaoyanpan.com/institutional-lifecycle-architecture.html)
+## Why this matters
 
-## Why This Matters
+Predictive analytics is not simply the production of a forecast. A useful foresight process connects:
 
-Predictive analytics is not only about producing a forecast.
+**Historical evidence → patterns → prediction → validation → decision**
 
-The more important question is:
+The model is one component of that process. Reliable foresight also depends on understanding the decision problem, defining the population and prediction unit correctly, preparing the data without leakage, validating against later periods, and interpreting the results in context.
 
-> **What can we know about what may happen next, before it becomes visible in the reported numbers?**
+## The foresight approach
 
-A useful foresight system connects:
+**Understand the problem → understand the data → define the prediction unit → model historical patterns → validate against future periods → compare approaches → communicate what may happen next.**
 
-**historical evidence → patterns → prediction → validation → decision**
+The same discipline can be applied to questions about enrolment, demand, capacity, retention, and other changing organizational outcomes.
 
-The model is one component of that process.
+## Demonstration case: Year 2 enrollment continuation
 
-## The Foresight Approach
+The case study uses enrollment data to demonstrate how historical student pathways can be transformed into estimated probabilities of continuing into Year 2.
 
-**Understand the problem → understand the underlying data → define the prediction unit → model historical patterns → validate against the future → compare predictive approaches → communicate what may happen next.**
+The prediction is useful only if it arrives early enough to support action.
 
-The emphasis is not simply on selecting a predictive model.
- **Reliable foresight depends on first understanding the problem and the structure of the data, defining the population correctly, choosing validation methods that respect the temporal nature of the problem, and interpreting model results in a decision context.**
-
-## Case Study: Enrollment Continuation Forecasting
-I use enrollment data as a demonstration of how historical student pathways can be transformed into forward-looking continuation probabilities.
-
-### Why I predict Year 2 continuation: whether the prediction arrives early enough to support action 
-
-| Planning need | How the model helps |
+| Planning question | Potential use |
 |---|---|
-| **Early intervention** | Providing proactive support to at-risk students before they drop out. |
-| **Capacity planning** | Departments can estimate how many Year 2 seats, sections, and lab spots they will need. |
-| **Revenu & budget forecasting** | Finance teams can project revenue from continuing students rather than relying on last year's headcount. |
-| **Program health monitoring** | Leaders can spot whether a specific qualification pathway (e.g., a degree vs. a certificate) is retaining students at expected rates. |
+| Which students may need support? | Identify groups for proactive advising before withdrawal |
+| How many students may continue? | Estimate Year 2 seats, sections, and lab capacity |
+| What revenue may continue? | Support revenue and budget projections |
+| Which pathways show changing patterns? | Monitor retention across programs and qualifications |
 
-Think of the model as a **weather forecast for enrolment**: it does not tell us with certainty whether any one student will stay, but it gives us an estimated probability for each student — and those probabilities roll up into reliable program-level numbers.
+The model is a forecast, not a certainty about an individual student. Individual estimated probabilities can also be aggregated to estimate expected program-level continuation.
 
-### Why driver rankings focus on flagged at-risk students
+### Why examine drivers among flagged students?
 
-A common dashboard mistake is averaging feature contributions across all students — including low-risk students who dilute the signal. 
+Averages across an entire population can dilute the signals that matter for intervention. The operational question is not only what is associated with outcomes overall, but what patterns appear among the students identified as moderate- or higher-risk.
 
-The critical operational question is : **"What is driving risk among the students we need to help?"** — not **"What is average across everyone?"**
+## Modelling approach
 
-## Modeling
+Four candidate models are compared to examine the balance between predictive performance, interpretability, and maintainability.
 
-I  train 4 candidate models and select the best balance of accuracy, interpretability, and maintainability:
+| Model | Strength | Trade-off |
+|---|---|---|
+| Logistic Regression | Transparent coefficients; relatively easy to audit | Assumes additive linear effects unless extended |
+| Random Forest | Captures nonlinear patterns and interactions | More difficult to explain and maintain |
+| XGBoost | Strong performance on structured data | Requires careful tuning and monitoring |
+| LightGBM | Efficient gradient-boosted modelling | Also requires monitoring and interpretation |
 
-| Model | Type | Strengths | Trade-offs |
-|---|---|---|---|
-| **Logistic Regression** | Linear | Transparent coefficients; fast; easy to audit | Assumes additive, linear feature effects |
-| **Random Forest** | Tree ensemble | Captures interactions; robust | Harder to explain; slower to update |
-| **XGBoost** | Gradient-boosted trees | High accuracy on structured data | More complex; needs careful monitoring |
-| **LightGBM** | Gradient-boosted trees | Fast on large datasets | Similar to XGBoost |
+The most complex model is not automatically the best choice. Model selection should reflect the prediction problem and the operational context.
 
-The purpose of comparing models is not to assume that the most complex model is automatically the best model. **Model performance must be evaluated against the structure and purpose of the prediction problem.**
+## Temporal validation
 
-## Temporal Validation
+Enrollment is inherently time-dependent. The repository therefore uses historical forward validation rather than randomly mixing observations from different periods.
 
-Enrollment data is **inherently temporal**. I therefore use **historical forward validation** to evaluate predictive performance.
+**Past → train → later period → evaluate**
 
-Rather than randomly mixing observations from different periods, the validation approach respects the direction of time:
+The workflow includes walk-forward folds, with training windows expanding through time and later years used for evaluation. This provides a more realistic assessment of how a model may perform when applied to future cohorts.
 
-**Past → model → future period → evaluate**
+The modelling workflow also defines a temporal train, validation, and test split. The detailed fold structure and evaluation outputs are included in the repository.
 
-This provides a more realistic assessment of how a predictive model may perform when used to anticipate future enrollment outcomes.
+## From probabilities to operational views
 
-## Model Evaluation
+The workflow produces individual estimated probabilities of Year 2 continuation and aggregates them to estimate expected continuing headcount.
 
-The repository includes visual evidence of model evaluation, including confusion matrices and forecast outputs.
+The current demonstration groups students into risk bands:
 
+| Estimated probability of continuation | Demonstration risk group |
+|---|---|
+| `P ≥ 0.70` | Low risk |
+| `0.40 ≤ P < 0.70` | Moderate risk |
+| `P < 0.40` | High risk |
 
-### Included evidence
+These are operational grouping thresholds used in this demonstration, not universal definitions of student risk.
+
+The analytical outputs are intended to support views such as expected continuation, risk distribution, drivers among flagged students, and model performance over time. They should inform—not replace—human review and institutional judgement.
+
+## Evaluation evidence
+
+The repository includes model-evaluation outputs, including confusion matrices and walk-forward validation material:
 
 - `confusion_logistic_regression.png`
 - `confusion_random_forest.png`
 - `confusion_xgboost.png`
-- `logistic_regression_forecast.png`
-- `Selected presentation slides`
+- `confusion_lightgbm.png`
+- `walk_forward_validation_folds.csv`
+- `logistic_regression_forecast.png` (where included in the working presentation/output set)
 
-Additional figures may be added as the analysis develops.
+The purpose is to make model comparison and validation visible, rather than presenting a forecast without evidence of how it was evaluated.
 
-### Presentation
+## Methodology guide
 
-A selected presentation illustrating: 
+The detailed reasoning is documented in [`FORESIGHT_MODELING_GUIDE.md`](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight/blob/main/FORESIGHT_MODELING_GUIDE.md).
 
-- institutional intelligence architecture
-- lifecycle data foundation
-- predictive foresight
-- operational decision integration
-
-Full presentation available upon request.
-
-## Methodology Guide
-
-The detailed methodology is documented in:
-**`FORESIGHT_MODELING_GUIDE.md`**
-
- [📊 View Foresight Modeling Guide](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight/blob/main/FORESIGHT_MODELING_GUIDE.md)
-
-The guide focuses on the reasoning behind the prediction:
+It covers:
 
 1. Problem definition
 2. Data structure
 3. Cohort definition
 4. Prediction target
-5. Modeling approaches
+5. Modelling approaches
 6. Temporal validation
 7. Model evaluation
 8. Forecast interpretation
 
-The goal is to make the analytical reasoning visible without exposing confidential or restricted institutional data.
+## Broader application
 
+Although the demonstration uses enrollment continuation, the underlying approach can support broader organizational questions:
 
-## Broader Application
-
-Although the case study is based on enrollment continuation, the underlying approach is not limited to higher education.
-
-**The same analytical discipline can support questions such as**:
-
-- What may happen to demand?
-- Which risks are emerging?
+- What changes may be emerging in demand?
+- Which risks are appearing before they become visible in reported outcomes?
 - Where might capacity become constrained?
-- Which outcomes may change?
-- What signals appear before a decline becomes visible?
-- What should decision-makers watch next?
+- Which outcomes may shift over time?
+- What should decision-makers monitor next?
 
 **The domain changes. The reasoning remains.**
 
+## Data and privacy
+
+No confidential or restricted institutional records are included in this public repository. The repository contains methodology documentation and selected analytical outputs intended to demonstrate the approach without exposing identifiable or protected data.
+
 ---
 
-**Data-Driven Foresight**
-
+**Data-Driven Foresight**  
 *From historical evidence to what may happen next.*
-
----
-
-**Step-by-Step Prediction Workflow**
-
-
-### End-to-end ASCII flowchart
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                        RAW DATA SOURCES                                     │
-│  ┌──────────────────────┐    ┌──────────────────────────────────────────┐   │
-│  │ Trusted              │    │ External indicators                      │   │
-│  │ Lifecycle data       │    │ (StatsCan / IRCC /ESDC)                  │   │
-│  └──────────┬───────────┘    └──────────────────┬───────────────────────┘   │
-└─────────────┼───────────────────────────────────┼───────────────────────────┘
-              │                                   │
-              ▼                                   ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│              SQL FEATURE ENGINEERING  (feature_engineering.sql)             │
-│  • Student / program characteristics                                        │                                 
-│  • Historical trends (no leakage)                                           │
-│  • External environmental indicators                                        │
-│  • Objective: target_year2_continuation                                     │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│              CLEANING & ENCODING  (enrollment_prediction.py)                │
-│  • Impute missing values                                                    │
-│  • StandardScaler  →  Z-scores for numeric features                         │
-│  • OneHotEncoder   →  0/1 flags for categorical features                    │
-│  • Exclude IDs, targets, and post-outcome fields                            │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│         HISTORICAL WALK-FORWARD VALIDATION                                  │
-│  Fold 1: Train 2010-2014 → Test 2015                                        │
-│  Fold 2: Train 2010-2015 → Test 2016                                        │
-│  ...                                                                        │
-│  Fold 9: Train 2010-2022 → Test 2023                                        │
-│  → Measure ROC-AUC stability & model drift over time                        │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│         TEMPORAL TRAIN / VALIDATION / TEST SPLIT                            │
-│  Train: 2010-2020  |  Validation: 2021  |  Test: 2022-2023                  │
-│  → Fit Logistic Regression, Random Forest, XGBoost, LightGBM                │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                    PROBABILITY SCORING                                      │
-│  Individual probabilities  →  P(continue to Year 2)  =  P_i                 │
-│  Program headcount         →  Σ P_i  (expected continuers)                  │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                    RISK GROUPING                                            │
-│  P_i ≥ 0.70  →  Low Risk                                                    │
-│  0.40 ≤ P_i < 0.70  →  Moderate Risk                                        │
-│  P_i < 0.40  →  High Risk                                                   │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                    PREDICTIVE DRIVER AGGREGATION                            │
-│  Logistic Regression  →  β coefficients (global + per-feature direction)    │
-│  Dashboard view       →  Average drivers among Moderate + High Risk only    │
-└─────────────────────────────────┬───────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│         EXECUTIVE DASHBOARD & INTERVENTIONS                                 │
-│  • Demand forecasts                                                         │
-│  • Driving risk among at-risk student for advising outreach                 │
-│  • Top risk drivers for policy conversations                                │
-│  • Walk-forward stability charts for model governance                       │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
-
-## Data and Privacy
-
-No confidential records, or restricted source data are included in this public repository.
-
-The repository contains methodology documentation and selected analytical outputs intended to demonstrate the modeling and foresight approach.
