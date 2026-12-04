@@ -1,35 +1,24 @@
-## From Historical Evidence to Forward-Looking Intelligence
+# Data-Driven Foresight
 
-> ***Can an institution understand its future before the numbers decline?***
+*From historical evidence to forward-looking intelligence.*
 
-This repository demonstrates a lifecycle-intelligence approach that connects longitudinal data, feature engineering, statistical modelling, temporal validation, and predictive analysis.
+> **Can an institution understand its future before the numbers decline?**
 
-The objective is to move beyond describing what has happened and examine **what may happen next, early enough to inform a decision**.
-
-<a href="https://xiaoyanpan.com/institutional-lifecycle-architecture.html" target="_blank" rel="noopener noreferrer">
-  Institutional Lifecycle Architecture · Decision Intelligence
-</a>
-
-
-## Why this matters
-
-Predictive analytics is not simply the production of a forecast. A useful foresight process connects:
+This repository shows a lifecycle-intelligence approach: longitudinal data, feature engineering, statistical modelling, temporal validation, and prediction. The goal is to look past what has happened and estimate **what may happen next, early enough to inform a decision**.
 
 **Historical evidence → patterns → prediction → validation → decision**
 
-The model is one component of that process. Reliable foresight also depends on understanding the decision problem, defining the population and prediction unit correctly, preparing the data without leakage, validating against later periods, and interpreting the results in context.
+The model is one step in that chain.
 
-## The foresight approach
+**A prediction is useful only if it arrives early enough to support action.**
 
-**Understand the problem → understand the data → define the prediction unit → model historical patterns → validate against future periods → compare approaches → communicate what may happen next.**
+[Institutional Lifecycle Architecture · Decision Intelligence](https://xiaoyanpan.com/institutional-lifecycle-architecture.html)
 
-The same discipline can be applied to questions about enrolment, demand, capacity, retention, and other changing organizational outcomes.
+<!-- Add one chart here: the forecast, or a walk-forward validation figure. -->
 
-## Demonstration Case: Year 2 enrollment continuation
+## The demonstration: will a student continue into Year 2?
 
-The case study uses enrollment data to demonstrate how historical student pathways can be transformed into estimated probabilities of continuing into Year 2.
-
-**The prediction is useful only if it arrives early enough to support action.**
+The case study turns historical student pathways into estimated probabilities of continuing into Year 2.
 
 | Planning question | Potential use |
 |---|---|
@@ -38,15 +27,27 @@ The case study uses enrollment data to demonstrate how historical student pathwa
 | What revenue may continue? | Support revenue and budget projections |
 | Which pathways show changing patterns? | Monitor retention across programs and qualifications |
 
-The model is a forecast, not a certainty about an individual student. Individual estimated probabilities can also be aggregated to estimate expected program-level continuation.
+The model is a forecast, not a certainty about any one student. Individual probabilities can be added up to estimate expected continuation for a program.
 
-### Why examine drivers among flagged students?
+## Four decisions that shaped it
 
-Averages across an entire population can dilute the signals that matter for intervention. The operational question is not only what is associated with outcomes overall, but what patterns appear among the students identified as moderate- or higher-risk.
+1. **Predict early enough to act.** Year 2 continuation is a point where advising and support can still change the outcome.
+2. **Validate on the future, not a random mix.** Enrollment depends on time, so the model learns from earlier years and is tested on later ones: **past → train → later period → evaluate.** Walk-forward folds expand the training window through time.
+3. **Look at the flagged students, not the average.** Averages dilute the signals that matter for intervention. The useful question is what drives risk among the students identified as moderate or high risk.
+4. **Choose the model for the decision, not the leaderboard.** Four candidates are compared on performance, interpretability, and maintainability. The most complex model is not automatically the best.
 
-## Modelling approach
+## From probabilities to risk bands
 
-Four candidate models are compared to examine the balance between predictive performance, interpretability, and maintainability.
+| Estimated probability of continuation | Demonstration risk group |
+|---|---|
+| `P ≥ 0.70` | Low risk |
+| `0.40 ≤ P < 0.70` | Moderate risk |
+| `P < 0.40` | High risk |
+
+These are grouping thresholds used in this demonstration, not universal definitions of student risk. The outputs are meant to support expected continuation, risk distribution, drivers among flagged students, and model performance over time. They inform human review and institutional judgement; they don't replace them.
+
+<details>
+<summary><b>Model comparison</b></summary>
 
 | Model | Strength | Trade-off |
 |---|---|---|
@@ -55,52 +56,30 @@ Four candidate models are compared to examine the balance between predictive per
 | XGBoost | Strong performance on structured data | Requires careful tuning and monitoring |
 | LightGBM | Efficient gradient-boosted modelling | Also requires monitoring and interpretation |
 
-***The most complex model is not automatically the best choice. Model selection should reflect the prediction problem and the operational context.***
+The modelling workflow also defines a temporal train, validation, and test split. The fold structure and evaluation outputs are in the repository.
 
-## Temporal validation
+</details>
 
-Enrollment is inherently time-dependent. The repository therefore uses historical forward validation rather than randomly mixing observations from different periods.
+<details>
+<summary><b>Evaluation evidence</b></summary>
 
-**Past → train → later period → evaluate**
-
-The workflow includes walk-forward folds, with training windows expanding through time and later years used for evaluation. This provides a more realistic assessment of how a model may perform when applied to future cohorts.
-
-The modelling workflow also defines a temporal train, validation, and test split. The detailed fold structure and evaluation outputs are included in the repository.
-
-## From probabilities to operational views
-
-The workflow produces individual estimated probabilities of Year 2 continuation and aggregates them to estimate expected continuing headcount.
-
-The current demonstration groups students into risk bands:
-
-| Estimated probability of continuation | Demonstration risk group |
-|---|---|
-| `P ≥ 0.70` | Low risk |
-| `0.40 ≤ P < 0.70` | Moderate risk |
-| `P < 0.40` | High risk |
-
-These are operational grouping thresholds used in this demonstration, not universal definitions of student risk.
-
-The analytical outputs are intended to support views such as expected continuation, risk distribution, drivers among flagged students, and model performance over time. They should inform—not replace—human review and institutional judgement.
-
-## Evaluation evidence
-
-The repository includes model-evaluation outputs, including confusion matrices and walk-forward validation material:
+Model comparison and validation are made visible, so the forecast comes with evidence of how it was evaluated:
 
 - `confusion_logistic_regression.png`
 - `confusion_random_forest.png`
 - `confusion_xgboost.png`
 - `confusion_lightgbm.png`
 - `walk_forward_validation_folds.csv`
-- `logistic_regression_forecast.png` (where included in the working presentation/output set)
+- `logistic_regression_forecast.png` (where included)
 
-The purpose is to make model comparison and validation visible, rather than presenting a forecast without evidence of how it was evaluated.
+</details>
 
-## Methodology guide
+<details>
+<summary><b>Methodology guide and approach</b></summary>
 
-The detailed reasoning is documented in [`FORESIGHT_MODELING_GUIDE.md`](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight/blob/main/FORESIGHT_MODELING_GUIDE.md).
+**Approach:** understand the problem → understand the data → define the prediction unit → model historical patterns → validate against future periods → compare approaches → communicate what may happen next.
 
-It covers:
+The detailed reasoning is in [`FORESIGHT_MODELING_GUIDE.md`](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight/blob/main/FORESIGHT_MODELING_GUIDE.md). It covers:
 
 1. Problem definition
 2. Data structure
@@ -111,23 +90,19 @@ It covers:
 7. Model evaluation
 8. Forecast interpretation
 
-## Broader application
+</details>
 
-Although the demonstration uses enrollment continuation, the underlying approach can support broader organizational questions:
+## Beyond enrollment
+
+The same reasoning applies to demand, capacity, retention, and other changing outcomes:
 
 - What changes may be emerging in demand?
-- Which risks are appearing before they become visible in reported outcomes?
+- Which risks appear before they show up in reported outcomes?
 - Where might capacity become constrained?
-- Which outcomes may shift over time?
-- What should decision-makers monitor next?
+- What should decision-makers watch next?
 
 **The domain changes. The reasoning remains.**
 
 ## Data and privacy
 
-No confidential or restricted institutional records are included in this public repository. The repository contains methodology documentation and selected analytical outputs intended to demonstrate the approach without exposing identifiable or protected data.
-
----
-
-**Data-Driven Foresight**  
-*From historical evidence to what may happen next.*
+No confidential or restricted institutional records are included in this public repository. It contains methodology documentation and selected analytical outputs that demonstrate the approach without exposing identifiable or protected data.
