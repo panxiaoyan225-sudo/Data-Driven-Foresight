@@ -92,6 +92,9 @@ The detailed reasoning is in [`FORESIGHT_MODELING_GUIDE.md`](https://github.com/
 
 </details>
 
+The question behind all of this work:  
+
+> How to make an earlier, better decision ?
 ## Beyond enrollment
 
 The same reasoning applies to demand, capacity, retention, and other changing outcomes:
