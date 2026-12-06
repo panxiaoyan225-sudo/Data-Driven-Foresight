@@ -42,7 +42,7 @@ The model is a forecast, not a certainty about any one student. Individual proba
 |---|---|
 | `P ≥ 0.70` | Low risk |
 | `0.40 ≤ P < 0.70` | Moderate risk |
-| `P < 0.40` | High risk |
+| `P < 0.40` | High risk 
 
 These are grouping thresholds used in this demonstration, not universal definitions of student risk. The outputs are meant to support expected continuation, risk distribution, drivers among flagged students, and model performance over time. They inform human review and institutional judgement; they don't replace them.
 
