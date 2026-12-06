@@ -92,9 +92,8 @@ The detailed reasoning is in [`FORESIGHT_MODELING_GUIDE.md`](https://github.com/
 
 </details>
 
-The question behind all of this work:  
+> A model alone helps no one. The chain does: data, features, validation, decision, upkeep.<br>**The value is an earlier, better decision.**
 
-> How to make an earlier, better decision ?
 ## Beyond enrollment
 
 The same reasoning applies to demand, capacity, retention, and other changing outcomes:
