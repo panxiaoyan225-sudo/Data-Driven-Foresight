@@ -2,7 +2,7 @@
 
 *From historical evidence to forward-looking intelligence.*
 
-> **Can an institution understand its future before the numbers decline?**
+> Can an institution understand its future before the numbers decline?
 
 This repository shows a lifecycle-intelligence approach: longitudinal data, feature engineering, statistical modelling, temporal validation, and prediction. The goal is to look past what has happened and estimate **what may happen next, early enough to inform a decision**.
 
